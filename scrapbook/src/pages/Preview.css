@@ -1,0 +1,328 @@
+.birthday-preview {
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  color: #f7f1df;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(181, 145, 35, 0.18), transparent 55%),
+    #141411;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.birthday-preview__topbar {
+  width: min(100%, 1100px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #e9c94d;
+}
+
+.birthday-preview__topbar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.birthday-preview__book {
+  width: min(100%, 1100px);
+  aspect-ratio: 1440 / 640;
+  max-height: 72vh;
+  flex: 0 1 auto;
+  perspective: 1600px;
+}
+
+.birthday-preview__page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 720ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+
+.birthday-preview__page.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.birthday-preview__face {
+  position: absolute;
+  inset: 0;
+  margin: auto 0;
+  overflow: hidden;
+  border: 1px solid rgba(237, 200, 68, 0.72);
+  border-radius: 12px;
+  background: #22221d;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 30px rgba(237, 200, 68, 0.14);
+  backface-visibility: hidden;
+}
+
+.birthday-preview__front img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.birthday-preview__back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+  padding: clamp(1rem, 4vw, 3rem);
+  color: #f7f1df;
+  background-color: #171714;
+  background-image:
+    linear-gradient(rgba(237, 200, 68, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 200, 68, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse at center, rgba(237, 200, 68, 0.18), transparent 68%);
+  background-size: 36px 36px, 36px 36px, auto;
+  transform: rotateY(180deg);
+  text-align: center;
+}
+
+.birthday-preview__back-kicker {
+  margin: 0;
+  color: #edc844;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.birthday-preview__back h1 {
+  margin: 0;
+  color: #f1d45d;
+  font-size: clamp(1.25rem, 4vw, 2.6rem);
+}
+
+.birthday-preview__back-copy {
+  max-width: 34rem;
+  margin: 0;
+}
+
+.birthday-preview__letter {
+  position: relative;
+  width: min(250px, 72vw);
+  height: 146px;
+  margin-top: 0.15rem;
+  flex: 0 0 auto;
+}
+
+.birthday-preview__envelope {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 14px;
+  width: 124px;
+  height: 76px;
+  padding: 0;
+  overflow: hidden;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 231, 153, 0.7);
+  border-radius: 6px;
+  background:
+    linear-gradient(145deg, transparent 49.4%, rgba(80, 57, 14, 0.34) 49.8%, transparent 50.4%),
+    linear-gradient(215deg, transparent 49.4%, rgba(80, 57, 14, 0.34) 49.8%, transparent 50.4%),
+    linear-gradient(150deg, #f3d878, #d6ad37);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.birthday-preview__envelope:hover,
+.birthday-preview__envelope:focus-visible {
+  transform: translateX(-50%) translateY(-3px);
+  filter: brightness(1.08);
+}
+
+.birthday-preview__envelope:focus-visible,
+.birthday-preview__note-arrow:focus-visible {
+  outline: 2px solid #fff3bd;
+  outline-offset: 3px;
+}
+
+.birthday-preview__envelope-flap {
+  position: absolute;
+  z-index: 1;
+  inset: -1px 0 auto;
+  height: 49px;
+  background: linear-gradient(160deg, #f9e7a7, #e6c45a);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 420ms ease, opacity 300ms ease;
+}
+
+.birthday-preview__envelope-seal {
+  position: absolute;
+  z-index: 2;
+  top: 29px;
+  left: 50%;
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  color: #fff1bd;
+  background: #9c3e36;
+  font-size: 0.78rem;
+}
+
+.birthday-preview__letter.is-open .birthday-preview__envelope-flap {
+  transform: rotateX(180deg);
+  opacity: 0.72;
+}
+
+.birthday-preview__letter-note {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  display: grid;
+  width: min(100%, 220px);
+  min-height: 67px;
+  place-items: center;
+  padding: 0.7rem 2rem;
+  transform: translateX(-50%);
+  border: 1px solid #e8d9ad;
+  border-radius: 5px;
+  color: #493b22;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 21px, rgba(132, 105, 54, 0.12) 21px 22px),
+    #fff8df;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+}
+
+.birthday-preview__letter-note p {
+  margin: 0;
+  font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+  line-height: 1.35;
+  animation: birthday-note-slide 420ms ease both;
+}
+
+.birthday-preview__note-arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  width: 24px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 4px;
+  color: #654c18;
+  background: rgba(237, 200, 68, 0.32);
+  font: 700 1.3rem Georgia, "Times New Roman", serif;
+  cursor: pointer;
+}
+
+.birthday-preview__note-arrow--previous {
+  left: 4px;
+}
+
+.birthday-preview__note-arrow--next {
+  right: 4px;
+}
+
+.birthday-preview__letter-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  color: #e9c94d;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+@keyframes birthday-note-slide {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.birthday-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.birthday-preview__turn {
+  min-height: 48px;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid #edc844;
+  border-radius: 999px;
+  color: #171714;
+  background: #edc844;
+  font: 700 1rem Georgia, "Times New Roman", serif;
+  cursor: pointer;
+}
+
+.birthday-preview__turn:hover:not(:disabled),
+.birthday-preview__turn:focus-visible {
+  background: #f6db70;
+}
+
+.birthday-preview__turn--flip {
+  border-color: #edc844;
+  color: #f1d45d;
+  background: #22221d;
+}
+
+.birthday-preview__turn--flip:hover:not(:disabled),
+.birthday-preview__turn--flip:focus-visible {
+  color: #171714;
+  background: #f6db70;
+}
+
+.birthday-preview__turn:focus-visible,
+.birthday-preview__topbar a:focus-visible {
+  outline: 3px solid #fff3bd;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-preview__page {
+    transition-duration: 1ms;
+  }
+
+  .birthday-preview__envelope,
+  .birthday-preview__envelope-flap,
+  .birthday-preview__letter-note p {
+    transition-duration: 1ms;
+    animation-duration: 1ms;
+  }
+}
+
+@media (max-width: 600px) {
+  .birthday-preview__topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .birthday-preview__book {
+    height: clamp(260px, 42vh, 360px);
+    max-height: 66vh;
+    aspect-ratio: auto;
+  }
+
+  .birthday-preview__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .birthday-preview__turn {
+    width: 100%;
+  }
+}

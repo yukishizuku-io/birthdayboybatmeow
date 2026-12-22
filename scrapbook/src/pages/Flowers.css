@@ -1,0 +1,167 @@
+.flowers-page {
+  min-height: 100vh;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  color: #24241f;
+  background:
+    radial-gradient(circle at 15% 16%, #fff 0 0.3rem, transparent 0.4rem),
+    radial-gradient(circle at 85% 78%, #f0dfab 0 8rem, transparent 8.1rem),
+    linear-gradient(145deg, #f8f4e9, #eae4d7);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.flowers-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  color: #5c584c;
+  font-size: 0.85rem;
+}
+
+.flowers-back {
+  display: inline-flex;
+  padding: 0.65rem 0.9rem;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid #c9c1ad;
+  border-radius: 999px;
+  background: #fffdf7;
+}
+
+.flowers-card {
+  width: min(100%, 1000px);
+  margin: clamp(1.5rem, 5vh, 3rem) auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  text-align: center;
+  border: 1px solid #ded5c2;
+  border-radius: 1.5rem;
+  background: rgba(255, 253, 247, 0.88);
+  box-shadow: 0 1.5rem 5rem rgba(31, 31, 26, 0.12);
+}
+
+.flowers-kicker {
+  margin: 0 0 0.5rem;
+  color: #8c6b16;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.flowers-card h1 {
+  margin: 0.6rem 0;
+  color: #24241f;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  line-height: 1;
+}
+
+.flowers-card h1 span {
+  color: #92741c;
+}
+
+.flowers-copy {
+  max-width: 52ch;
+  margin: 1rem auto 1.3rem;
+  color: #625e51;
+  line-height: 1.7;
+}
+
+.flower-stage {
+  position: relative;
+  width: 100%;
+  height: min(58vh, 540px);
+  min-height: 320px;
+  margin: 1rem 0;
+  overflow: hidden;
+  background: #03050b;
+  border: 1px solid #4f4d43;
+  border-radius: 1rem;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+  touch-action: pan-y;
+}
+
+.flower-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+.flower-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1rem 0 1.4rem;
+}
+
+.flower-carousel button {
+  min-height: 42px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #b9a65e;
+  border-radius: 999px;
+  color: #24241f;
+  background: #f0d56f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.flower-carousel button:disabled {
+  color: #777164;
+  background: #e7e2d6;
+  cursor: not-allowed;
+}
+
+.flower-carousel span {
+  min-width: 170px;
+  color: #5c584c;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.flowers-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.3rem;
+  color: #1d1d19;
+  text-decoration: none;
+  font-weight: 800;
+  border-radius: 999px;
+  background: #f0c94f;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.flowers-next:hover {
+  transform: translateY(-2px);
+  background: #e7b927;
+}
+
+.flowers-next:focus-visible,
+.flowers-back:focus-visible,
+.flower-carousel button:focus-visible {
+  outline: 3px solid #d5ab36;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .flowers-topbar {
+    align-items: flex-start;
+  }
+
+  .flowers-topbar > span {
+    max-width: 9rem;
+    text-align: right;
+  }
+
+  .flower-stage {
+    min-height: 280px;
+  }
+}
