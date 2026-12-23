@@ -2,7 +2,7 @@
 
 # 🦇 BATMEOWW
 
-*a birthday, engineered far beyond what was necessary.*
+*a birthday surprise, engineered far beyond what was necessary.*
 
 `one website` · `one ESP32` · `zero chill`
 
