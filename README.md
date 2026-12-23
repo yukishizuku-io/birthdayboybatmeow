@@ -71,6 +71,7 @@ HTML · React · Vite · C++ · ESP32 · PlatformIO · GitHub Actions
 ![theme](https://img.shields.io/badge/theme-gotham%20%26%20espresso-5c3a21?style=for-the-badge&logo=batman&logoColor=e7d3b7&labelColor=09090b)
 ![duo](https://img.shields.io/badge/duo-batman%20%26%20catwoman-3b2a1a?style=for-the-badge&labelColor=09090b)
 
-<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:09090b,50:291e14,100:5c3a21&amp;height=100&amp;section=footer" width="100%" alt="" />
+<img width="864" height="1152" alt="tafircake" src="https://github.com/user-attachments/assets/c4d0cf2e-0895-4407-9389-b5fcd27dcd36" />
+
 
 </div>
